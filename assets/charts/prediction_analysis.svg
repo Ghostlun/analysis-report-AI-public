@@ -3073,7 +3073,7 @@ z
    </g>
   </g>
   <g id="text_40">
-   <!-- Out-of-sample test snapshots 2026-10-27 to 2026-11-02 (UTC) | models fit on development markets only -->
+   <!-- Out-of-sample test snapshots 2026-10-27 to 2026-11-12 (UTC) | models fit on development markets only -->
    <g style="fill: #8b949e" transform="translate(15.84 43.381969) scale(0.09 -0.09)">
     <defs>
      <path id="DejaVuSans-32" d="M 2522 4238 
@@ -3265,7 +3265,7 @@ z
     <use xlink:href="#DejaVuSans-14" transform="translate(2541.0625 0)"/>
     <use xlink:href="#DejaVuSans-14" transform="translate(2604.6875 0)"/>
     <use xlink:href="#DejaVuSans-10" transform="translate(2668.3125 0)"/>
-    <use xlink:href="#DejaVuSans-13" transform="translate(2704.390625 0)"/>
+    <use xlink:href="#DejaVuSans-14" transform="translate(2704.390625 0)"/>
     <use xlink:href="#DejaVuSans-15" transform="translate(2768.015625 0)"/>
     <use xlink:href="#DejaVuSans-3" transform="translate(2831.640625 0)"/>
     <use xlink:href="#DejaVuSans-b" transform="translate(2863.421875 0)"/>

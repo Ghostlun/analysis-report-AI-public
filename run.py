@@ -92,6 +92,13 @@ def gap():
         show(f"GAP RULE: {title}", obj)
 
 
+def stability(hours="6"):
+    """ACTUAL+market stability: daily table (market flip rate, vol, spread vs live losses) and rolling alerts."""
+    import stability as s
+    show("STABILITY: daily (also saved to outputs/actual/market_stability_daily.csv)", s.daily())
+    show(f"STABILITY: rolling last {hours} h", s.rolling(float(hours)))
+
+
 def legacy(name=None):
     """Run one of the earlier one-off experiments: python run.py legacy <file> (see experiments\\)."""
     files = sorted(p.stem for p in (ROOT / "experiments").glob("*.py"))
@@ -101,7 +108,7 @@ def legacy(name=None):
     subprocess.run([sys.executable, str(ROOT / "experiments" / f"{name}.py")], check=True)
 
 
-COMMANDS = {"actual": actual, "simulated": simulated, "filters": filters, "check": check, "model": model, "gap": gap, "legacy": legacy}
+COMMANDS = {"actual": actual, "simulated": simulated, "filters": filters, "check": check, "model": model, "gap": gap, "stability": stability, "legacy": legacy}
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else None
