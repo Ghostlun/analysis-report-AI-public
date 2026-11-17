@@ -1,18 +1,41 @@
-# Bitcoin Quantitative Research — KXBTC15M
+# Bitcoin Probability Lab — Live Testing on Kalshi
 
-An offline research portfolio for Kalshi's 15-minute Bitcoin markets. The project compares market-implied
-probabilities, rule-based strategies, statistical classifiers, and a four-minute k-nearest-neighbours analog model.
+Recently, I started asking a simple question: **what is the best way to test an AI model that I built myself?**
 
-> **RESEARCH PORTFOLIO.** Historical research only. The public edition excludes raw market data, account-level
-> records, and credentials. It does not demonstrate a durable trading advantage and is not investment advice.
+I wanted something measurable. Bitcoin gave me continuous price data, and Kalshi gave me a legal event-contract
+market with an API, clear settlement rules, and real execution. So I built models for Kalshi's 15-minute Bitcoin
+markets, connected them to a private trading dashboard, and moved from backtesting into small-scale live testing.
 
-## Research question
+This repository is the public record of that process: the models I tried, the mistakes I found, and the difference
+between a high win rate and actually making money.
 
-Does a high observed win rate remain profitable after the contract price, fees, slippage, execution delay, and
-market-regime changes are included?
+> This is a personal engineering and research project, not investment advice. The live system and credentials remain
+> private, along with raw market data and account-level orders.
 
-The strongest result is intentionally conservative: **accuracy alone was not an edge, and several attractive
-backtests disappeared after realistic execution assumptions were introduced.**
+## The question I wanted to answer
+
+Can my model find a probability advantage after the market price, Kalshi fees, slippage, execution delay, and sudden
+Bitcoin reversals are included?
+
+At first, a 94–95% win rate looked impressive. In live testing, I learned that accuracy alone is not enough: when a
+contract costs around 94–96 cents, one full loss can erase many small wins.
+
+## My live results
+
+These are the settled results from one early Momentum v1 production window, not a claim of long-term performance.
+
+| Live metric | Result |
+|---|---:|
+| Settled trades | 146 |
+| Wins / losses | 138 / 8 |
+| Win rate | 94.5% |
+| Trading fees | $2.94 |
+| Net P&L | **-$6.03** |
+| Test window | 2026-10-28 to 2026-10-30 UTC |
+
+The useful result was not the income—it was the diagnosis. Winning 94.5% of trades still lost money because the
+average entry price was about 94.1%, the wins were small, and the eight losses were expensive. My private dashboard
+now tracks fills, fees, latency, settlement, and P&L so that a good-looking probability cannot hide poor execution.
 
 ## Dataset snapshot
 
@@ -30,9 +53,9 @@ The current private research snapshot ends on 2026-11-02 UTC.
 Raw data and account-level order records are not part of the intended public portfolio. See
 [Data policy](data/README.md) and the [publication checklist](docs/PUBLICATION_CHECKLIST.md).
 
-## Results at a glance
+## What I tried
 
-| Study | Result | Interpretation |
+| Model or test | What happened | What I learned |
 |---|---|---|
 | Baseline replay | 94–95% win rates were often below fee-adjusted break-even | High accuracy can still lose money |
 | Momentum v1 | Losses were asymmetric and concentrated in reversals | A few full-cost losses erased many small wins |
@@ -40,6 +63,15 @@ Raw data and account-level order records are not part of the intended public por
 | Pattern classifiers | Logit, gradient boosting, and kNN were close to market probabilities | No model established clear superiority |
 | Execution sensitivity | Several apparent edges became negative with a 15-second delay | Fillability and adverse selection matter |
 | Analog 4-minute model | Production-compatible artifact built from settled BRTI histories | Data pipeline validated; profitability not established |
+
+## Models I have used
+
+- Rule-based momentum and price-threshold strategies
+- Logistic regression for calibrated outcome probabilities
+- Gradient boosting for nonlinear price and timing patterns
+- k-nearest-neighbour analog search for similar historical markets
+- A four-minute model using strike distance, remaining time, volatility, and recent BTC movement
+- Fee, slippage, delayed-fill, and break-even simulations
 
 Read the concise [model comparison](reports/PORTFOLIO_SUMMARY.md) or the
 [full strategy analysis](reports/KALSHI_STRATEGY_ANALYSIS.md).
@@ -156,25 +188,15 @@ The chart generator reads only `public/dashboards/*.json`.
 The reason is documented in [validation findings](docs/VALIDATION_FINDINGS.md); expectations should not be silently
 changed merely to make the check pass.
 
-## Data and publication status
+## Public data note
 
-This public portfolio contains an allowlisted research surface only:
+This repository contains code, aggregate results, and synthetic examples. Raw snapshots, live orders, credentials,
+and account-level records stay in the private production repository.
 
-- raw snapshots, live orders, derived per-order files, and backups are excluded;
-- private fetch integrations are excluded and the included example generator is synthetic;
-- compact model and dashboard artifacts contain no account-level records;
-- publication does not grant redistribution rights to the underlying Kalshi or CF Benchmarks data.
+## What I am working on now
 
-The private source repository and its Git history are not copied into this clean public repository.
-
-## Limitations
-
-- Short observation window and a limited set of BTC regimes.
-- Fifteen-second snapshots miss intra-interval order-book movement and queue position.
-- Displayed top-of-book prices do not prove fillability.
-- Multiple explored hypotheses create selection-bias risk.
-- Strategy results are sensitive to fees, latency, slippage, and settlement mechanics.
-- Snapshot-level prediction rows within one market are correlated and not independent samples.
-
-Candidate strategies should remain in shadow or paper testing until they pass a pre-registered, forward-looking
-evaluation with decision-time quotes, depth, fills, latency, fees, and official settlements.
+- Measuring live performance over a longer period and more Bitcoin market regimes
+- Comparing predicted probability with actual settlement and fill price
+- Detecting dangerous late reversals before entering a trade
+- Testing whether the four-minute analog model adds value after fees and latency
+- Keeping the model in shadow or small-size testing until live evidence is strong enough
