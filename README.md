@@ -20,35 +20,45 @@ Bitcoin reversals are included?
 At first, a 94–95% win rate looked impressive. In live testing, I learned that accuracy alone is not enough: when a
 contract costs around 94–96 cents, one full loss can erase many small wins.
 
-## My live results
+## My latest live week
 
-These are the settled results from one early Momentum v1 production window, not a claim of long-term performance.
+I ran Momentum v2 in production during the latest seven-day window. It behaved better than I expected on most days,
+but the week was not profitable.
 
-| Live metric | Result |
+| Live metric | Momentum v2 result |
 |---|---:|
-| Settled trades | 146 |
-| Wins / losses | 138 / 8 |
-| Win rate | 94.5% |
-| Trading fees | $2.94 |
-| Net P&L | **-$6.03** |
-| Test window | 2026-10-28 to 2026-10-30 UTC |
+| Settled trades | 431 |
+| Wins / losses | 406 / 25 |
+| Win rate | 94.2% |
+| Average fill price | $0.940 |
+| Trading fees | $13.22 |
+| Net P&L | **-$7.46** |
+| ROI on fill cost | **-0.24%** |
+| Rolling window | 2026-11-15 20:45 to 2026-11-22 20:45 UTC |
 
-The useful result was not the income—it was the diagnosis. Winning 94.5% of trades still lost money because the
-average entry price was about 94.1%, the wins were small, and the eight losses were expensive. My private dashboard
-now tracks fills, fees, latency, settlement, and P&L so that a good-looking probability cannot hide poor execution.
+The weekly total hides the main issue. Momentum v2 made $17.20 on November 17, lost $30.27 on November 21, and
+recovered $20.12 on November 22. The model was relatively stable until one difficult day erased several profitable
+days. A 94.2% win rate was still slightly below what the average entry price and fees required.
+
+## Next study: equity-market connection
+
+The unstable period happened while I was also watching a sharp selloff in the stock market. I have not established
+that the two events were connected. My next study will compare Momentum v2 performance with S&P 500 and Nasdaq
+returns, VIX changes, BTC realized volatility, and intraday drawdowns. I want to know whether a broader risk-off move
+can provide an early warning to reduce position size or pause the model.
 
 ## Dataset snapshot
 
-The current private research snapshot ends on 2026-11-02 UTC.
+The current market-snapshot dataset ends on 2026-11-12 UTC. Live-order records continue through 2026-11-22 UTC.
 
 | Item | Value |
 |---|---:|
-| Market snapshots | 77,922 |
-| Distinct markets | 1,334 |
-| Settled markets | 1,333 |
+| Market snapshots | 132,436 |
+| Distinct markets | 2,259 |
+| Settled markets | 2,258 |
 | Snapshot cadence | Approximately 15 seconds |
-| BRTI reference coverage | Approximately 12 days |
-| Live-order audit rows | 572, private and not approved for publication |
+| BRTI reference coverage | 2026-10-21 to 2026-11-12 UTC |
+| Live-order audit rows | 1,985, private and not approved for publication |
 
 Raw data and account-level order records are not part of the intended public portfolio. See
 [Data policy](data/README.md) and the [publication checklist](docs/PUBLICATION_CHECKLIST.md).
