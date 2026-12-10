@@ -20,10 +20,11 @@ Bitcoin reversals are included?
 At first, a 94–95% win rate looked impressive. In live testing, I learned that accuracy alone is not enough: when a
 contract costs around 94–96 cents, one full loss can erase many small wins.
 
-## My latest live week
+## Latest available live week
 
-I ran Momentum v2 in production during the latest seven-day window. It behaved better than I expected on most days,
-but the week was not profitable.
+I ran Momentum v2 in production during the latest seven-day window available in this dataset. The local order export
+currently ends on November 22, 2026, so these figures do not describe performance after that date. The model behaved
+reasonably on most days, but the week was not profitable.
 
 | Live metric | Momentum v2 result |
 |---|---:|
@@ -39,6 +40,21 @@ but the week was not profitable.
 The weekly total hides the main issue. Momentum v2 made $17.20 on November 17, lost $30.27 on November 21, and
 recovered $20.12 on November 22. The model was relatively stable until one difficult day erased several profitable
 days. A 94.2% win rate was still slightly below what the average entry price and fees required.
+
+### Where the losses came from
+
+Momentum v2 has two entry modes. Their results were materially different during the same seven-day window.
+
+| Entry mode | Settled trades | Win rate | Net P&L |
+|---|---:|---:|---:|
+| `momentum_early` | 201 | 90.55% | **-$20.65** |
+| `momentum_standard` | 230 | 97.39% | **+$13.19** |
+
+The deterioration was concentrated from November 19 through November 21. During those three days,
+`momentum_early` recorded an 85.54% win rate and lost $43.15. `momentum_standard` recorded a 95.88% win rate and lost
+$6.29. This does not prove that every early entry is bad, but it shows that early signals were much less resilient in
+that market regime. My next change is to treat early entry as a separate risk decision rather than assuming it behaves
+like the standard signal.
 
 ## Next study: equity-market connection
 
