@@ -2,6 +2,8 @@
   "managed_files": [
     ".gitignore",
     "README.md",
+    "assets/charts/live_loss_by_entry_mode_2026-12-12.svg",
+    "assets/charts/live_weekly_pnl_2026-12-12.svg",
     "assets/charts/market_overview.svg",
     "assets/charts/prediction_analysis.svg",
     "assets/charts/strategy_research.svg",

@@ -20,61 +20,42 @@ Bitcoin reversals are included?
 At first, a 94–95% win rate looked impressive. In live testing, I learned that accuracy alone is not enough: when a
 contract costs around 94–96 cents, one full loss can erase many small wins.
 
-## Latest available live week
+## Live report — December 12, 2026
 
-I ran Momentum v2 in production during the latest seven-day window available in this dataset. The local order export
-currently ends on November 22, 2026, so these figures do not describe performance after that date. The model behaved
-reasonably on most days, but the week was not profitable.
+The latest completed week was a controlled loss period for Momentum v3–v4. The system settled 368 trades with a
+92.7% win rate, but the asymmetric payoff produced a **$211.27 net loss** and a **-4.41% return on fill cost**.
 
-| Live metric | Momentum v2 result |
+| Weekly KPI | Result |
 |---|---:|
-| Settled trades | 431 |
-| Wins / losses | 406 / 25 |
-| Win rate | 94.2% |
-| Average fill price | $0.940 |
-| Trading fees | $13.22 |
-| Net P&L | **-$7.46** |
-| ROI on fill cost | **-0.24%** |
-| Rolling window | 2026-11-15 20:45 to 2026-11-22 20:45 UTC |
+| Reporting period | Dec 5–11, 2026 ET |
+| Settled trades | 368 |
+| Wins / losses | 341 / 27 |
+| Win rate | 92.7% |
+| Net P&L | **-$211.27** |
+| ROI on fill cost | **-4.41%** |
 
-The weekly total hides the main issue. Momentum v2 made $17.20 on November 17, lost $30.27 on November 21, and
-recovered $20.12 on November 22. The model was relatively stable until one difficult day erased several profitable
-days. A 94.2% win rate was still slightly below what the average entry price and fees required.
+![Weekly live P&L](assets/charts/live_weekly_pnl_2026-12-12.svg)
 
-### Where the losses came from
+### Primary loss driver
 
-Momentum v2 has two entry modes. Their results were materially different during the same seven-day window.
+Early positioning was the main source of deterioration. It contributed **$167.34 of loss**, or 79% of the weekly
+total, compared with $43.94 from standard entries. The next control set separates early-entry risk from the core
+standard signal and adds stricter timing, distance, signal-strength, and execution-price gates.
 
-| Entry mode | Settled trades | Win rate | Net P&L |
-|---|---:|---:|---:|
-| `momentum_early` | 201 | 90.55% | **-$20.65** |
-| `momentum_standard` | 230 | 97.39% | **+$13.19** |
-
-The deterioration was concentrated from November 19 through November 21. During those three days,
-`momentum_early` recorded an 85.54% win rate and lost $43.15. `momentum_standard` recorded a 95.88% win rate and lost
-$6.29. This does not prove that every early entry is bad, but it shows that early signals were much less resilient in
-that market regime. My next change is to treat early entry as a separate risk decision rather than assuming it behaves
-like the standard signal.
-
-## Next study: equity-market connection
-
-The unstable period happened while I was also watching a sharp selloff in the stock market. I have not established
-that the two events were connected. My next study will compare Momentum v2 performance with S&P 500 and Nasdaq
-returns, VIX changes, BTC realized volatility, and intraday drawdowns. I want to know whether a broader risk-off move
-can provide an early warning to reduce position size or pause the model.
+![Loss concentration by entry mode](assets/charts/live_loss_by_entry_mode_2026-12-12.svg)
 
 ## Dataset snapshot
 
-The current market-snapshot dataset ends on 2026-11-12 UTC. Live-order records continue through 2026-11-22 UTC.
+The current market-snapshot dataset ends on 2026-12-12 UTC. Live-order records continue through 2026-12-12 UTC.
 
 | Item | Value |
 |---|---:|
-| Market snapshots | 132,436 |
-| Distinct markets | 2,259 |
-| Settled markets | 2,258 |
+| Market snapshots | 300,768 |
+| Distinct markets | 5,121 |
+| Settled markets | 5,120 |
 | Snapshot cadence | Approximately 15 seconds |
-| BRTI reference coverage | 2026-10-21 to 2026-11-12 UTC |
-| Live-order audit rows | 1,985, private and not approved for publication |
+| BRTI reference coverage | 2026-10-21 to 2026-12-12 UTC |
+| Live-order audit rows | 3,342, private and not approved for publication |
 
 Raw data and account-level order records are not part of the intended public portfolio. See
 [Data policy](data/README.md) and the [publication checklist](docs/PUBLICATION_CHECKLIST.md).
