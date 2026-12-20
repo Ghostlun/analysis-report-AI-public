@@ -20,42 +20,43 @@ Bitcoin reversals are included?
 At first, a 94–95% win rate looked impressive. In live testing, I learned that accuracy alone is not enough: when a
 contract costs around 94–96 cents, one full loss can erase many small wins.
 
-## Live report — December 12, 2026
+## Live report — December 20, 2026
 
-The latest completed week was a controlled loss period for Momentum v3–v4. The system settled 368 trades with a
-92.7% win rate, but the asymmetric payoff produced a **$211.27 net loss** and a **-4.41% return on fill cost**.
+Momentum v5 has settled 94 trades since its December 14 launch. It recorded a 91.5% win rate, but the high entry
+cost and asymmetric payoff produced a **$12.26 net loss** and a **-4.55% return on fill cost**.
 
-| Weekly KPI | Result |
+| Launch-to-date KPI | Result |
 |---|---:|
-| Reporting period | Dec 5–11, 2026 ET |
-| Settled trades | 368 |
-| Wins / losses | 341 / 27 |
-| Win rate | 92.7% |
-| Net P&L | **-$211.27** |
-| ROI on fill cost | **-4.41%** |
+| Reporting period | Dec 14–20, 2026 ET |
+| Settled trades | 94 |
+| Wins / losses | 86 / 8 |
+| Win rate | 91.5% |
+| Net P&L | **-$12.26** |
+| ROI on fill cost | **-4.55%** |
 
-![Weekly live P&L](assets/charts/live_weekly_pnl_2026-12-12.svg)
+December 20 is a partial trading day through approximately 12:00 ET.
+
+![Momentum v5 live P&L](assets/charts/live_weekly_pnl_2026-12-20.svg)
 
 ### Primary loss driver
 
-Early positioning was the main source of deterioration. It contributed **$167.34 of loss**, or 79% of the weekly
-total, compared with $43.94 from standard entries. The next control set separates early-entry risk from the core
-standard signal and adds stricter timing, distance, signal-strength, and execution-price gates.
+Standard entries were the primary loss driver: seven of the eight losses and **$11.78**, or 96% of net loss. Early
+entries lost $0.48. The next review will focus on standard-entry selectivity and the 95.9-cent average fill price.
 
-![Loss concentration by entry mode](assets/charts/live_loss_by_entry_mode_2026-12-12.svg)
+![Momentum v5 loss concentration by entry mode](assets/charts/live_loss_by_entry_mode_2026-12-20.svg)
 
 ## Dataset snapshot
 
-The current market-snapshot dataset ends on 2026-12-12 UTC. Live-order records continue through 2026-12-12 UTC.
+The current market-snapshot dataset ends on 2026-12-20 UTC. Live-order records continue through 2026-12-20 UTC.
 
 | Item | Value |
 |---|---:|
-| Market snapshots | 300,768 |
-| Distinct markets | 5,121 |
-| Settled markets | 5,120 |
+| Market snapshots | 345,873 |
+| Distinct markets | 5,887 |
+| Settled markets | 5,886 |
 | Snapshot cadence | Approximately 15 seconds |
-| BRTI reference coverage | 2026-10-21 to 2026-12-12 UTC |
-| Live-order audit rows | 3,342, private and not approved for publication |
+| BRTI reference coverage | 2026-10-21 to 2026-12-20 UTC |
+| Live-order audit rows | 3,451, private and not approved for publication |
 
 Raw data and account-level order records are not part of the intended public portfolio. See
 [Data policy](data/README.md) and the [publication checklist](docs/PUBLICATION_CHECKLIST.md).
